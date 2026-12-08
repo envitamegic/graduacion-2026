@@ -1,0 +1,700 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#203550">
+
+<title>Invitación Especial | Graduación 2026</title>
+
+<meta name="description"
+      content="Te invitamos a nuestra graduación y promoción 2026 de Construcción Civil. Generación de Élite.">
+
+<!-- PRESENTACIÓN EN WHATSAPP -->
+
+<meta property="og:type" content="website">
+
+<meta property="og:title"
+      content="Graduación y Promoción 2026">
+
+<meta property="og:description"
+      content="Construcción Civil | Generación de Élite. Una invitación especial para ti.">
+
+<style>
+
+/* ==================================
+   CONFIGURACIÓN GENERAL
+================================== */
+
+:root {
+    --azul: #203550;
+    --dorado: #c5aa78;
+    --marfil: #faf8f2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background: var(--marfil);
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+/* ==================================
+   FONDO AMBIENTAL
+================================== */
+
+.fondo {
+    position: fixed;
+    inset: 0;
+    background-image: url("portada-final.webp");
+    background-size: cover;
+    background-position: center;
+    filter: blur(35px);
+    transform: scale(1.15);
+    opacity: .65;
+    z-index: -2;
+}
+
+.capa-fondo {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        #20355055,
+        #faf8f250,
+        #20355055
+    );
+    z-index: -1;
+}
+
+/* ==================================
+   CONTENEDOR PRINCIPAL
+================================== */
+
+.pantalla {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ==================================
+   PORTADA ORIGINAL
+================================== */
+
+.portada {
+    position: relative;
+
+    width: min(100%, 66.6667vh);
+    width: min(100%, 66.6667svh);
+
+    aspect-ratio: 2 / 3;
+
+    box-shadow: 0 15px 65px #14283e40;
+
+    animation: aparecer 1.3s ease both;
+
+    transition:
+        opacity .65s ease,
+        transform .65s ease;
+}
+
+.imagen-portada {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+        transform: scale(.975);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+/* ==================================
+   BOTÓN VER INVITACIÓN
+
+   Se coloca exactamente encima
+   del botón de la imagen.
+================================== */
+
+.ver-invitacion {
+    position: absolute;
+
+    left: 26.5%;
+    top: 79%;
+    width: 47%;
+    height: 7.2%;
+
+    border: none;
+    border-radius: 50px;
+
+    background: transparent;
+
+    cursor: pointer;
+    text-decoration: none;
+
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        background .3s ease,
+        box-shadow .3s ease;
+}
+
+.ver-invitacion:hover {
+    background: #ffffff12;
+    box-shadow: 0 0 18px #d9b66c55;
+}
+
+.ver-invitacion:active {
+    background: #ffffff25;
+}
+
+.ver-invitacion::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border: 1px solid #fff0c080;
+    border-radius: inherit;
+
+    animation: resplandor 3s infinite;
+}
+
+@keyframes resplandor {
+
+    0%, 100% {
+        opacity: .1;
+        box-shadow: 0 0 0 transparent;
+    }
+
+    50% {
+        opacity: .8;
+        box-shadow: 0 0 15px #d8b66b66;
+    }
+
+}
+
+/* ==================================
+   BOTÓN DE MÚSICA
+================================== */
+
+.boton-musica {
+    position: absolute;
+
+    top: 1.1%;
+    right: 1.8%;
+
+    width: 9%;
+    height: 6%;
+
+    min-width: 44px;
+    min-height: 44px;
+
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.boton-musica.activa {
+    animation: musicaActiva 2.5s infinite;
+}
+
+@keyframes musicaActiva {
+
+    50% {
+        box-shadow: 0 0 0 6px #c5aa7830;
+    }
+
+}
+
+/* ==================================
+   AVISO PEQUEÑO DE MÚSICA
+================================== */
+
+.aviso {
+    position: absolute;
+
+    top: 8%;
+    right: 4%;
+
+    padding: 8px 14px;
+
+    background: #203550ee;
+    color: #faf8f2;
+
+    border: 1px solid #c5aa78;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+
+    border-radius: 20px;
+
+    opacity: 0;
+    transform: translateY(-8px);
+
+    pointer-events: none;
+
+    transition: .35s ease;
+}
+
+.aviso.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==================================
+   TRANSICIÓN HACIA INICIO
+================================== */
+
+.portada.saliendo {
+    opacity: 0;
+    transform: scale(1.025);
+    animation: none;
+}
+
+.pantalla-carga {
+    position: fixed;
+    inset: 0;
+
+    background: var(--marfil);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-direction: column;
+    gap: 20px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity .6s ease;
+
+    z-index: 100;
+}
+
+.pantalla-carga.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.circulo {
+    width: 38px;
+    height: 38px;
+
+    border: 2px solid #e5d5b5;
+    border-top-color: var(--azul);
+    border-radius: 50%;
+
+    animation: girar 1s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.pantalla-carga p {
+    color: var(--azul);
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+/* ==================================
+   ACCESIBILIDAD
+================================== */
+
+.solo-lectores {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #c5aa78;
+    outline-offset: 4px;
+}
+
+/* ==================================
+   ADAPTACIÓN A COMPUTADORAS
+================================== */
+
+@media (min-width: 768px) {
+
+    .pantalla {
+        padding: 18px;
+    }
+
+    .portada {
+        width: min(
+            100%,
+            calc(66.6667svh - 24px)
+        );
+
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+}
+
+/* ==================================
+   MOVIMIENTO REDUCIDO
+================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- FONDO AMBIENTAL -->
+
+<div class="fondo" aria-hidden="true"></div>
+
+<div class="capa-fondo" aria-hidden="true"></div>
+
+
+<!-- MÚSICA DE FONDO -->
+
+<audio id="musica" loop preload="none">
+
+    <source src="musica.mp3"
+            type="audio/mpeg">
+
+</audio>
+
+
+<!-- PORTADA PRINCIPAL -->
+
+<main class="pantalla">
+
+    <div class="portada" id="portada">
+
+        <h1 class="solo-lectores">
+            Invitación a la graduación y promoción
+            2026 de Construcción Civil.
+        </h1>
+
+        <img
+            src="portada-final.webp"
+            class="imagen-portada"
+            alt="Invitación especial de graduación
+                 y promoción 2026 de Construcción Civil,
+                 Generación de Élite."
+            width="1024"
+            height="1536"
+            fetchpriority="high"
+        >
+
+
+        <!-- BOTÓN DE MÚSICA -->
+
+        <button
+            class="boton-musica"
+            id="botonMusica"
+            type="button"
+            aria-label="Reproducir música"
+            aria-pressed="false">
+
+        </button>
+
+
+        <!-- BOTÓN VER INVITACIÓN -->
+
+        <a
+            href="inicio.html"
+            class="ver-invitacion"
+            id="verInvitacion"
+            aria-label="Ver invitación">
+
+            <span class="solo-lectores">
+                Ver invitación
+            </span>
+
+        </a>
+
+
+        <!-- AVISO DE MÚSICA -->
+
+        <div
+            class="aviso"
+            id="aviso"
+            role="status">
+
+            Música activada
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- TRANSICIÓN DE ENTRADA -->
+
+<div
+    class="pantalla-carga"
+    id="pantallaCarga"
+    aria-hidden="true">
+
+    <div class="circulo"></div>
+
+    <p>Abriendo invitación</p>
+
+</div>
+
+
+<script>
+
+/* ==================================
+   ELEMENTOS PRINCIPALES
+================================== */
+
+const musica =
+    document.getElementById("musica");
+
+const botonMusica =
+    document.getElementById("botonMusica");
+
+const verInvitacion =
+    document.getElementById("verInvitacion");
+
+const portada =
+    document.getElementById("portada");
+
+const pantallaCarga =
+    document.getElementById("pantallaCarga");
+
+const aviso =
+    document.getElementById("aviso");
+
+
+/* ==================================
+   VOLUMEN DE LA MÚSICA
+================================== */
+
+musica.volume = 0.25;
+
+
+/* ==================================
+   NOTIFICACIÓN PEQUEÑA
+================================== */
+
+let tiempoAviso;
+
+function mostrarAviso(mensaje) {
+
+    clearTimeout(tiempoAviso);
+
+    aviso.textContent = mensaje;
+
+    aviso.classList.add("visible");
+
+    tiempoAviso = setTimeout(() => {
+
+        aviso.classList.remove("visible");
+
+    }, 2500);
+
+}
+
+
+/* ==================================
+   ESTADO DEL BOTÓN DE MÚSICA
+================================== */
+
+function actualizarMusica() {
+
+    const reproduciendo = !musica.paused;
+
+    botonMusica.classList.toggle(
+        "activa",
+        reproduciendo
+    );
+
+    botonMusica.setAttribute(
+        "aria-pressed",
+        String(reproduciendo)
+    );
+
+    botonMusica.setAttribute(
+        "aria-label",
+        reproduciendo
+            ? "Pausar música"
+            : "Reproducir música"
+    );
+
+}
+
+musica.addEventListener(
+    "play",
+    actualizarMusica
+);
+
+musica.addEventListener(
+    "pause",
+    actualizarMusica
+);
+
+
+/* ==================================
+   REPRODUCIR Y PAUSAR MÚSICA
+================================== */
+
+botonMusica.addEventListener(
+    "click",
+
+    async function () {
+
+        if (musica.paused) {
+
+            try {
+
+                await musica.play();
+
+                mostrarAviso(
+                    "Música activada"
+                );
+
+            } catch (error) {
+
+                mostrarAviso(
+                    "Música no disponible"
+                );
+
+            }
+
+        } else {
+
+            musica.pause();
+
+            mostrarAviso(
+                "Música pausada"
+            );
+
+        }
+
+    }
+
+);
+
+
+/* ==================================
+   INGRESAR A INICIO.HTML
+================================== */
+
+let ingresando = false;
+
+verInvitacion.addEventListener(
+    "click",
+
+    function (evento) {
+
+        evento.preventDefault();
+
+        if (ingresando) return;
+
+        ingresando = true;
+
+        portada.classList.add(
+            "saliendo"
+        );
+
+        pantallaCarga.classList.add(
+            "visible"
+        );
+
+        setTimeout(function () {
+
+            musica.pause();
+
+            window.location.href =
+                "inicio.html";
+
+        }, 650);
+
+    }
+
+);
+
+
+/* ==================================
+   RESTABLECER AL VOLVER ATRÁS
+================================== */
+
+window.addEventListener(
+    "pageshow",
+
+    function () {
+
+        ingresando = false;
+
+        portada.classList.remove(
+            "saliendo"
+        );
+
+        pantallaCarga.classList.remove(
+            "visible"
+        );
+
+    }
+
+);
+
+</script>
+
+</body>
+</html>

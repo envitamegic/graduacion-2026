@@ -1,0 +1,1909 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FAF8F2">
+
+<title>Graduación 2026 | Construcción Civil</title>
+
+<meta name="description" content="Invitación especial a la graduación de Construcción Civil, Promoción 2026, Generación de Élite.">
+
+<style>
+
+/* COLORES ORIGINALES */
+
+:root {
+    --azul: #203550;
+    --azul-oscuro: #14283e;
+    --dorado: #b69a66;
+    --dorado-claro: #e5d5b5;
+    --marfil: #faf8f2;
+    --texto: #625e56;
+    --blanco: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--marfil);
+    color: var(--azul);
+    font-family: Georgia, "Times New Roman", serif;
+    overflow-x: hidden;
+    isolation: isolate;
+}
+
+main {
+    position: relative;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--dorado);
+    outline-offset: 5px;
+}
+
+/* FONDO ARQUITECTÓNICO GENERAL */
+
+.fondo-arquitectonico {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            rgba(250,248,242,.48),
+            rgba(250,248,242,.48)
+        ),
+        url("fondo-casa.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* CONTROL DE MÚSICA */
+
+.boton-musica {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top));
+    right: 17px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--azul);
+    color: var(--dorado-claro);
+    border: 1px solid var(--dorado);
+    box-shadow: 0 4px 18px #20355025;
+    display: grid;
+    place-items: center;
+    z-index: 100;
+    transition: transform .3s;
+}
+
+.boton-musica svg {
+    width: 21px;
+    height: 21px;
+}
+
+.boton-musica.activa {
+    animation: musicaActiva 3s infinite;
+}
+
+@keyframes musicaActiva {
+    50% {
+        box-shadow: 0 0 0 7px #b69a6625;
+    }
+}
+
+.boton-musica:active {
+    transform: scale(.92);
+}
+
+/* ANIMACIONES */
+
+.revelar {
+    opacity: 1;
+    transform: none;
+}
+
+.animaciones .revelar {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .9s ease, transform .9s ease;
+}
+
+.animaciones .revelar.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flecha {
+    50% {
+        transform: translateY(7px);
+    }
+}
+
+/* PRESENTACIÓN PRINCIPAL */
+
+.presentacion {
+    min-height: 95vh;
+    min-height: 95svh;
+    padding: 65px 24px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+
+    background: radial-gradient(
+        ellipse at center,
+        #faf8f2c9 5%,
+        #faf8f250 65%,
+        transparent 100%
+    );
+}
+
+.presentacion-contenido {
+    width: 100%;
+    max-width: 760px;
+    animation: aparecer 1.4s ease both;
+}
+
+.instituto {
+    font-family: Arial, sans-serif;
+    font-size: .67rem;
+    line-height: 1.8;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 38px;
+}
+
+.birrete {
+    width: 86px;
+    margin: 0 auto 25px;
+    color: var(--dorado);
+}
+
+.subtitulo {
+    font-family: Arial, sans-serif;
+    font-size: .72rem;
+    letter-spacing: 5px;
+    color: #8b744c;
+    text-transform: uppercase;
+    line-height: 1.8;
+    margin-bottom: 17px;
+}
+
+.titulo-graduacion {
+    font-size: clamp(2.8rem, 12vw, 5.8rem);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.1;
+}
+
+.carrera {
+    font-size: clamp(1.3rem, 5vw, 2.5rem);
+    margin-top: 15px;
+    font-weight: 400;
+}
+
+.promocion-texto {
+    margin-top: 35px;
+    font-family: Arial, sans-serif;
+    font-size: .72rem;
+    letter-spacing: 6px;
+    color: #8b744c;
+}
+
+.anio {
+    font-size: clamp(5rem, 23vw, 9rem);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.separador {
+    width: 150px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 25px auto;
+}
+
+.separador::before,
+.separador::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--dorado);
+}
+
+.separador span {
+    width: 7px;
+    height: 7px;
+    background: var(--dorado);
+    transform: rotate(45deg);
+}
+
+.generacion {
+    font-size: clamp(1.3rem, 5vw, 2rem);
+    font-style: italic;
+    font-weight: 400;
+}
+
+.lema {
+    color: var(--texto);
+    font-size: .95rem;
+    font-style: italic;
+    line-height: 1.8;
+    margin: 18px auto 0;
+    max-width: 300px;
+}
+
+.flecha-bajar {
+    position: absolute;
+    bottom: 25px;
+    left: calc(50% - 20px);
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    color: var(--dorado);
+    text-decoration: none;
+    animation: flecha 2s infinite;
+}
+
+/* SECCIONES GENERALES */
+
+.seccion {
+    padding: 85px 24px;
+    text-align: center;
+    position: relative;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.etiqueta {
+    font-family: Arial, sans-serif;
+    font-size: .68rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #8b744c;
+    margin-bottom: 18px;
+    line-height: 1.7;
+}
+
+.titulo-seccion {
+    font-size: clamp(2rem, 8vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.parrafo {
+    color: var(--texto);
+    font-size: 1.04rem;
+    line-height: 1.95;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.icono-seccion {
+    color: var(--dorado);
+    width: 46px;
+    height: 46px;
+    margin: 0 auto 22px;
+}
+
+.icono-seccion svg {
+    width: 100%;
+    height: 100%;
+    stroke-width: 1.4;
+}
+
+/* BIENVENIDA */
+
+.bienvenida {
+    background: #faf8f250;
+    border-top: 1px solid #b69a6630;
+}
+
+.foto-principal {
+    max-width: 850px;
+    margin: 40px auto 0;
+    padding: 7px;
+    border: 1px solid var(--dorado);
+    border-radius: 12px;
+    background: var(--marfil);
+    box-shadow: 0 15px 35px #2035500c;
+}
+
+.foto-principal img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 7px;
+}
+
+.pie-foto {
+    color: #776e60;
+    font-style: italic;
+    font-size: .83rem;
+    margin-top: 15px;
+}
+
+/* CRONÓMETRO - COLOR ORIGINAL */
+
+.seccion-contador {
+    background: linear-gradient(135deg, #203550, #14283e);
+    color: var(--marfil);
+    padding: 75px 20px;
+    border-top: 2px solid var(--dorado);
+    border-bottom: 2px solid var(--dorado);
+    overflow: hidden;
+}
+
+.seccion-contador::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .05;
+    pointer-events: none;
+    background-image:
+        linear-gradient(#ffffff 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff 1px, transparent 1px);
+    background-size: 35px 35px;
+}
+
+.seccion-contador .etiqueta {
+    color: var(--dorado-claro);
+}
+
+.contador {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    max-width: 680px;
+    margin: 35px auto;
+}
+
+.unidad {
+    padding: 18px 3px;
+    border: 1px solid #e5d5b545;
+    border-radius: 8px;
+    background: #ffffff05;
+}
+
+.numero {
+    display: block;
+    color: var(--dorado-claro);
+    font-size: clamp(1.9rem, 8vw, 3.7rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.nombre-unidad {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: clamp(.58rem, 2.6vw, .85rem);
+    color: #eee8de;
+    margin-top: 10px;
+}
+
+.mensaje-contador {
+    color: #e2d9ca;
+    font-size: .95rem;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+/* CEREMONIA */
+
+.ceremonia {
+    background: #faf8f250;
+}
+
+.fecha-grande {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+    margin: 35px auto 20px;
+}
+
+.fecha-grande .dia {
+    font-size: clamp(4.5rem, 20vw, 7rem);
+    line-height: 1;
+}
+
+.fecha-lateral {
+    text-align: left;
+    padding: 7px 0 7px 17px;
+    border-left: 1px solid var(--dorado);
+}
+
+.fecha-lateral span {
+    display: block;
+    font-size: .8rem;
+    color: var(--texto);
+    letter-spacing: 2px;
+}
+
+.fecha-lateral strong {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin: 5px 0;
+}
+
+.detalles-evento {
+    display: grid;
+    gap: 28px;
+    max-width: 750px;
+    margin: 45px auto 0;
+}
+
+.detalle {
+    padding: 28px 15px;
+    background: #ffffff65;
+    border: 1px solid #b69a6645;
+    border-radius: 15px;
+}
+
+.detalle .icono-seccion {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 15px;
+}
+
+.detalle h3 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.detalle p {
+    color: var(--texto);
+    font-size: .95rem;
+    line-height: 1.8;
+}
+
+/* BOTONES */
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 30px;
+    text-decoration: none;
+    padding: 15px 30px;
+    min-height: 48px;
+    border: 1px solid var(--dorado);
+    background: var(--azul);
+    color: var(--marfil);
+    font-family: Arial, sans-serif;
+    font-size: .85rem;
+    transition: background .3s, transform .3s;
+}
+
+.boton:hover {
+    background: #344d67;
+}
+
+.boton:active {
+    transform: scale(.97);
+}
+
+.boton-ubicacion {
+    margin-top: 30px;
+}
+
+/* GALERÍA */
+
+.galeria {
+    background: #f4eee34d;
+}
+
+.galeria-grid {
+    display: grid;
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.foto-galeria {
+    position: relative;
+    width: 100%;
+    padding: 6px;
+    border-radius: 12px;
+    background: var(--marfil);
+    border: 1px solid #b69a6690;
+    overflow: hidden;
+    box-shadow: 0 8px 25px #20355010;
+}
+
+.foto-galeria img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 7px;
+    transition: transform .5s;
+}
+
+.foto-galeria:hover img {
+    transform: scale(1.02);
+}
+
+.ampliar {
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #203550cc;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+}
+
+/* VISOR DE FOTOGRAFÍAS */
+
+.visor {
+    width: min(94vw, 1200px);
+    max-width: 94vw;
+    max-height: 94vh;
+    padding: 0;
+    border: none;
+    background: transparent;
+    margin: auto;
+    overflow: visible;
+}
+
+.visor::backdrop {
+    background: #101927ec;
+    backdrop-filter: blur(5px);
+}
+
+.visor img {
+    width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 9px;
+}
+
+.cerrar-visor {
+    position: absolute;
+    right: 9px;
+    top: 9px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--dorado);
+    border-radius: 50%;
+    color: white;
+    background: var(--azul);
+    font-size: 1.5rem;
+}
+
+/* INTEGRANTES */
+
+.integrantes {
+    background: #faf8f250;
+}
+
+.nombre-promocion {
+    font-size: 1.6rem;
+    font-style: italic;
+    font-weight: 400;
+    margin: 25px 0 12px;
+}
+
+.padrino-promocion {
+    color: var(--texto);
+    font-size: .95rem;
+}
+
+.lista-integrantes {
+    list-style: none;
+    display: grid;
+    gap: 0;
+    max-width: 850px;
+    margin: 35px auto;
+    text-align: left;
+}
+
+.lista-integrantes li {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 9px;
+    font-size: .92rem;
+    line-height: 1.5;
+    border-bottom: 1px solid #b69a6633;
+}
+
+.lista-integrantes .indice {
+    font-family: Arial, sans-serif;
+    color: #92794d;
+    font-size: .75rem;
+    min-width: 24px;
+}
+
+.asesores {
+    border: 1px solid #b69a6655;
+    border-radius: 13px;
+    padding: 28px 20px;
+    background: #ffffff70;
+    max-width: 600px;
+    margin: 45px auto 0;
+}
+
+.asesores h3 {
+    color: #92794d;
+    font-weight: 400;
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+}
+
+.asesores p {
+    color: var(--texto);
+    line-height: 1.9;
+    font-size: .96rem;
+}
+
+/* AGRADECIMIENTOS */
+
+.agradecimientos {
+    background: #f5efe44d;
+}
+
+.lista-agradecimientos {
+    display: grid;
+    gap: 16px;
+    max-width: 720px;
+    margin: 35px auto;
+    list-style: none;
+}
+
+.lista-agradecimientos li {
+    color: var(--azul);
+    font-size: .95rem;
+    line-height: 1.7;
+}
+
+.lista-agradecimientos li::before {
+    content: "✦";
+    display: block;
+    color: var(--dorado);
+    font-size: .75rem;
+    margin-bottom: 5px;
+}
+
+/* CONFIRMACIÓN DE ASISTENCIA */
+
+.confirmacion {
+    background: #faf8f250;
+    padding-bottom: 100px;
+}
+
+.tarjeta-confirmacion {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 22px;
+    background: #ffffff80;
+    border: 1px solid #b69a6670;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px #20355008;
+}
+
+.botones-asistencia {
+    display: grid;
+    gap: 13px;
+    margin-top: 30px;
+}
+
+.boton-no {
+    color: var(--azul);
+    background: transparent;
+}
+
+.boton-no:hover {
+    background: #eee5d6;
+}
+
+.botones-asistencia button.seleccionado {
+    outline: 3px solid #b69a6640;
+    outline-offset: 4px;
+}
+
+.respuesta {
+    min-height: 0;
+    margin-top: 0;
+}
+
+.respuesta.mostrar {
+    margin-top: 30px;
+    animation: aparecer .6s ease both;
+}
+
+.respuesta-icono {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 13px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    color: #698267;
+    font-size: 1.4rem;
+}
+
+.respuesta h3 {
+    font-weight: 400;
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+.respuesta p {
+    color: var(--texto);
+    font-size: .93rem;
+    line-height: 1.8;
+}
+
+/* NUEVA IMAGEN DEL PUENTE */
+
+.puente-final {
+    width: 100%;
+    margin: 0;
+    background: var(--marfil);
+    border-top: 1px solid #b69a6630;
+    overflow: hidden;
+}
+
+.puente-final img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 1400px;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+/* PIE DE PÁGINA - COLOR ORIGINAL */
+
+.pie-pagina {
+    text-align: center;
+    color: var(--marfil);
+    background: var(--azul);
+    padding: 65px 24px 30px;
+    border-top: 2px solid var(--dorado);
+    position: relative;
+}
+
+.logo-civil {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: white;
+    padding: 5px;
+    margin: 0 auto 25px;
+}
+
+.pie-pagina h2 {
+    font-weight: 400;
+    font-size: 2.2rem;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.pie-pagina p {
+    font-size: .95rem;
+    line-height: 1.8;
+    color: #e4ded3;
+    max-width: 450px;
+    margin: auto;
+}
+
+.marca {
+    border-top: 1px solid #b69a6645;
+    margin: 45px auto 0;
+    padding-top: 25px;
+    font-family: Arial, sans-serif;
+    font-size: .64rem;
+    letter-spacing: 3px;
+    color: #d7c5a3;
+}
+
+.marca small {
+    display: block;
+    letter-spacing: 1px;
+    margin-top: 9px;
+    color: #e4ded3;
+}
+
+/* ADAPTACIÓN A LAPTOP Y TABLET */
+
+@media (min-width: 760px) {
+
+    .fondo-arquitectonico {
+        background:
+            linear-gradient(
+                90deg,
+                #faf8f2 0%,
+                #faf8f29c 45%,
+                #faf8f267 100%
+            ),
+            url("fondo-puente.webp") right center / auto 120% no-repeat;
+    }
+
+    .seccion {
+        padding: 105px 45px;
+    }
+
+    .presentacion {
+        padding: 65px 40px 90px;
+    }
+
+    .contador {
+        gap: 18px;
+    }
+
+    .unidad {
+        padding: 25px 12px;
+    }
+
+    .detalles-evento {
+        grid-template-columns: 1fr 1.4fr;
+    }
+
+    .galeria-grid {
+        grid-template-columns: repeat(2, 1fr);
+        align-items: center;
+    }
+
+    .lista-integrantes {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 35px;
+    }
+
+    .lista-agradecimientos {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 30px;
+    }
+
+    .botones-asistencia {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tarjeta-confirmacion {
+        padding: 50px 40px;
+    }
+
+    .boton-musica {
+        top: 25px;
+        right: 30px;
+        width: 48px;
+        height: 48px;
+    }
+}
+
+/* CELULARES PEQUEÑOS */
+
+@media (max-width: 360px) {
+
+    .seccion {
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+
+    .contador {
+        gap: 5px;
+    }
+
+    .instituto {
+        letter-spacing: 1px;
+    }
+
+    .subtitulo {
+        letter-spacing: 3px;
+    }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .animaciones .revelar {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MÚSICA -->
+
+<audio id="musica" loop preload="none">
+    <source src="musica.mp3.mpeg" type="audio/mpeg">
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<button class="boton-musica"
+        id="botonMusica"
+        type="button"
+        aria-label="Reproducir música"
+        aria-pressed="false">
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.7"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+
+        <path d="M9 18V5l12-2v13"/>
+        <ellipse cx="6" cy="18" rx="3" ry="2"/>
+        <ellipse cx="18" cy="16" rx="3" ry="2"/>
+
+    </svg>
+
+</button>
+
+<!-- FONDO DE TODA LA INVITACIÓN -->
+
+<div class="fondo-arquitectonico" aria-hidden="true"></div>
+
+<main>
+
+<!-- PRESENTACIÓN -->
+
+<header class="presentacion">
+
+    <div class="presentacion-contenido">
+
+        <p class="instituto">
+            Instituto Superior Tecnológico Público
+            <br>
+            Daniel Alcides Carrión
+            <br>
+            Yanahuanca
+        </p>
+
+        <div class="birrete">
+
+            <svg viewBox="0 0 100 75"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linejoin="round">
+
+                <path d="M5 25L50 5L95 25L50 45Z"/>
+                <path d="M23 33V52Q50 73 77 52V33"/>
+                <path d="M95 25V57"/>
+                <circle cx="95" cy="60" r="3"/>
+
+            </svg>
+
+        </div>
+
+        <p class="subtitulo">Nuestra graduación</p>
+
+        <h1 class="titulo-graduacion">Graduación</h1>
+
+        <h2 class="carrera">Construcción Civil</h2>
+
+        <p class="promocion-texto">PROMOCIÓN</p>
+
+        <div class="anio">2026</div>
+
+        <div class="separador"><span></span></div>
+
+        <h3 class="generacion">“Generación de Élite”</h3>
+
+        <p class="lema">
+            Excelencia en el trabajo,
+            grandeza en el futuro.
+        </p>
+
+    </div>
+
+    <a href="#bienvenida"
+       class="flecha-bajar"
+       aria-label="Continuar leyendo">
+
+        <svg width="28"
+             height="28"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5">
+
+            <path d="M5 7l7 7 7-7"/>
+            <path d="M5 13l7 7 7-7"/>
+
+        </svg>
+
+    </a>
+
+</header>
+
+<!-- BIENVENIDA -->
+
+<section id="bienvenida" class="seccion bienvenida">
+
+    <div class="contenedor revelar">
+
+        <p class="etiqueta">Una nueva etapa</p>
+
+        <h2 class="titulo-seccion">Un sueño hecho realidad</h2>
+
+        <div class="separador"><span></span></div>
+
+        <p class="parrafo">
+
+            Después de años de esfuerzo, dedicación
+            y aprendizaje, hemos llegado a uno
+            de los momentos más importantes
+            de nuestra formación profesional.
+
+            <br><br>
+
+            Con mucha alegría, queremos invitarte
+            a compartir nuestra ceremonia de
+            graduación y promoción de la carrera
+            profesional de Construcción Civil.
+
+            <br><br>
+
+            Tu presencia será parte de este nuevo comienzo.
+
+        </p>
+
+        <figure class="foto-principal">
+
+            <img src="p.png"
+                 alt="Fotografía grupal de la promoción de Construcción Civil 2026"
+                 loading="lazy"
+                 width="1500"
+                 height="1000">
+
+        </figure>
+
+        <p class="pie-foto">
+            Generación de Élite · Promoción 2026
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CUENTA REGRESIVA -->
+
+<section class="seccion seccion-contador">
+
+    <div class="contenedor revelar">
+
+        <p class="etiqueta">Cada segundo nos acerca</p>
+
+        <h2 class="titulo-seccion">Falta muy poco</h2>
+
+        <div class="contador" id="contador">
+
+            <div class="unidad">
+                <span class="numero" id="dias">00</span>
+                <span class="nombre-unidad">Días</span>
+            </div>
+
+            <div class="unidad">
+                <span class="numero" id="horas">00</span>
+                <span class="nombre-unidad">Horas</span>
+            </div>
+
+            <div class="unidad">
+                <span class="numero" id="minutos">00</span>
+                <span class="nombre-unidad">Minutos</span>
+            </div>
+
+            <div class="unidad">
+                <span class="numero" id="segundos">00</span>
+                <span class="nombre-unidad">Segundos</span>
+            </div>
+
+        </div>
+
+        <p class="mensaje-contador" id="mensajeContador">
+            El inicio de una nueva historia está cerca.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CEREMONIA DE GRADUACIÓN -->
+
+<section class="seccion ceremonia">
+
+    <div class="contenedor revelar">
+
+        <p class="etiqueta">Reserva esta fecha</p>
+
+        <h2 class="titulo-seccion">
+            Ceremonia de graduación
+        </h2>
+
+        <div class="icono-seccion">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                <path d="M16 3v4M8 3v4M3 10h18"/>
+                <path d="M8 14h2M14 14h2M8 17h2"/>
+
+            </svg>
+
+        </div>
+
+        <div class="fecha-grande">
+
+            <span class="dia">17</span>
+
+            <div class="fecha-lateral">
+                <span>JUEVES</span>
+                <strong>Diciembre</strong>
+                <span>2026</span>
+            </div>
+
+        </div>
+
+        <div class="separador"><span></span></div>
+
+        <div class="detalles-evento">
+
+            <article class="detalle">
+
+                <div class="icono-seccion">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-linecap="round">
+
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 6v6l4 2"/>
+
+                    </svg>
+
+                </div>
+
+                <h3>Hora de la ceremonia</h3>
+
+                <p>3:00 p. m.</p>
+
+            </article>
+
+            <article class="detalle">
+
+                <div class="icono-seccion">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor">
+
+                        <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+
+                    </svg>
+
+                </div>
+
+                <h3>Lugar</h3>
+
+                <p>
+                    Instituto Superior Tecnológico Público
+                    Daniel Alcides Carrión
+                    <br>
+                    Yanahuanca, Pasco
+                </p>
+
+            </article>
+
+        </div>
+
+        <a class="boton boton-ubicacion"
+           href="https://www.google.com/maps/search/?api=1&query=IESTP+Daniel+Alcides+Carrion+Yanahuanca+Pasco+Peru"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            Ver ubicación →
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- GALERÍA DE FOTOGRAFÍAS -->
+
+<section class="seccion galeria">
+
+    <div class="contenedor revelar">
+
+        <p class="etiqueta">Momentos inolvidables</p>
+
+        <h2 class="titulo-seccion">Nuestros recuerdos</h2>
+
+        <p class="parrafo">
+            Cada experiencia, cada desafío y cada
+            aprendizaje forman parte de la historia
+            que construimos juntos.
+        </p>
+
+        <div class="galeria-grid">
+
+            <button class="foto-galeria"
+                    type="button"
+                    data-foto="p.png"
+                    aria-label="Ampliar primera fotografía">
+
+                <img src="p.png"
+                     alt="Primera fotografía de la promoción 2026"
+                     loading="lazy"
+                     width="1500"
+                     height="1000">
+
+                <span class="ampliar" aria-hidden="true">+</span>
+
+            </button>
+
+            <button class="foto-galeria"
+                    type="button"
+                    data-foto="gra.png"
+                    aria-label="Ampliar segunda fotografía">
+
+                <img src="gra.png"
+                     alt="Segunda fotografía de la promoción 2026"
+                     loading="lazy"
+                     width="1500"
+                     height="1000">
+
+                <span class="ampliar" aria-hidden="true">+</span>
+
+            </button>
+
+        </div>
+
+        <p class="pie-foto">
+            Toca una fotografía para ampliarla.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- INTEGRANTES -->
+
+<section class="seccion integrantes">
+
+    <div class="contenedor revelar">
+
+        <p class="etiqueta">Construyendo nuestro futuro</p>
+
+        <h2 class="titulo-seccion">Nuestra promoción</h2>
+
+        <h3 class="nombre-promocion">“Generación de Élite”</h3>
+
+        <p class="padrino-promocion">“Cárdenas Bravo, Edgar”</p>
+
+        <div class="separador"><span></span></div>
+
+        <ul class="lista-integrantes">
+
+            <li><span class="indice">01</span>Alejandro Soto, Samuel E.</li>
+
+            <li><span class="indice">02</span>Andrade Beraun, Verenize E.</li>
+
+            <li><span class="indice">03</span>Atencio Cotrina, Isaac E.</li>
+
+            <li><span class="indice">04</span>Baylon Santiago, Benjamin F.</li>
+
+            <li><span class="indice">05</span>Cárdenas Bravo, Edgar</li>
+
+            <li><span class="indice">06</span>Flores Santiago, Raul</li>
+
+            <li><span class="indice">07</span>Huaman de la Rosa, José R.</li>
+
+            <li><span class="indice">08</span>Hurtado Carlos, Cesar N.</li>
+
+            <li><span class="indice">09</span>Inocente Huratdo, German G.</li>
+
+            <li><span class="indice">10</span>Morales Liberato, Yhampier A.</li>
+
+            <li><span class="indice">11</span>Ramos Valle, Fernando Á.</li>
+
+            <li><span class="indice">12</span>Roque Cueva, Jhordan K.</li>
+
+            <li><span class="indice">13</span>Sánchez Velasquez, Rolando</li>
+
+            <li><span class="indice">14</span>Tomas Illescas, Karen Jadira</li>
+
+            <li><span class="indice">15</span>Valle Muggi, Jefferson G.</li>
+
+            <li><span class="indice">16</span>Yldefonso Sarmiento, Luis J.</li>
+
+        </ul>
+
+        <div class="asesores">
+
+            <h3>Nuestros asesores</h3>
+
+            <p>
+                Dueñas Loyola, Mireyha Lourdes
+                <br>
+                Sarmiento Falcon, Jhon Smith
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- AGRADECIMIENTOS ESPECIALES -->
+
+<section class="seccion agradecimientos">
+
+    <div class="contenedor revelar">
+
+        <p class="etiqueta">Con gratitud</p>
+
+        <h2 class="titulo-seccion">
+            Agradecimientos especiales
+        </h2>
+
+        <div class="separador"><span></span></div>
+
+        <p class="parrafo">
+
+            A nuestros docentes, familiares y
+            a todas las personas que contribuyeron
+            a hacer posible este importante logro.
+
+            <br><br>
+
+            Gracias por su apoyo, confianza
+            y compromiso con nuestra formación.
+
+        </p>
+
+        <ul class="lista-agradecimientos">
+
+            <li>Ing. Lucio Rojas Vitor</li>
+            <li>Lic. Eleuterio de la Rosa Osorio</li>
+            <li>Lic. Hector Davila Bravo</li>
+            <li>Ing. Pierd Rivera Huatuco y esposa</li>
+            <li>Tec. Isaias Bonilla Arias</li>
+            <li>Ing. Yhesennia Gago Morales</li>
+            <li>Ing. Yerner Tarazona Cristobal</li>
+            <li>Ing. Raul Leiva Lumay</li>
+            <li>Mg. Yasminda Paz Poma</li>
+            <li>Ing. Juan Hidalgo Arteaga</li>
+            <li>Ing. Frank Gutierrez Hurtado</li>
+            <li>Lic. Raul Santiago Lovaton</li>
+            <li>Lic. Carlos Chacon Tucto</li>
+
+        </ul>
+
+    </div>
+
+</section>
+
+<!-- CONFIRMACIÓN DE ASISTENCIA -->
+
+<section class="seccion confirmacion">
+
+    <div class="contenedor revelar">
+
+        <div class="tarjeta-confirmacion">
+
+            <div class="icono-seccion">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-linejoin="round">
+
+                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                    <path d="M3 6l9 7 9-7"/>
+
+                </svg>
+
+            </div>
+
+            <p class="etiqueta">Nos encantaría verte</p>
+
+            <h2 class="titulo-seccion">
+                Confirma tu asistencia
+            </h2>
+
+            <p class="parrafo">
+                Será un honor compartir contigo
+                este momento tan especial.
+            </p>
+
+            <div class="botones-asistencia">
+
+                <button class="boton"
+                        id="asistire"
+                        type="button"
+                        aria-pressed="false">
+
+                    ✓ Sí, asistiré
+
+                </button>
+
+                <button class="boton boton-no"
+                        id="noAsistire"
+                        type="button"
+                        aria-pressed="false">
+
+                    × No podré asistir
+
+                </button>
+
+            </div>
+
+            <div class="respuesta"
+                 id="respuesta"
+                 aria-live="polite">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DESPEDIDA -->
+
+<footer class="pie-pagina">
+
+    <img src="logo.jpeg"
+         class="logo-civil"
+         alt="Logotipo de Construcción Civil">
+
+    <h2>¡Te esperamos!</h2>
+
+    <p>
+        Hoy celebramos nuestros logros.
+        Mañana comenzamos a construir
+        nuevos sueños.
+    </p>
+
+    <div class="separador"><span></span></div>
+
+    <p>
+        Promoción 2026
+        <br>
+        Construcción Civil
+        <br>
+        “Generación de Élite”
+    </p>
+
+    <div class="marca">
+
+        ENVITAMEGIC
+
+        <small>Invitaciones digitales</small>
+
+    </div>
+
+</footer>
+
+</main>
+
+<!-- VISOR DE FOTOGRAFÍAS -->
+
+<dialog class="visor" id="visor">
+
+    <button class="cerrar-visor"
+            id="cerrarVisor"
+            type="button"
+            aria-label="Cerrar fotografía">
+        ×
+    </button>
+
+    <img id="imagenAmpliada"
+         alt="Fotografía ampliada de la promoción">
+
+</dialog>
+
+<script>
+
+/* CUENTA REGRESIVA */
+
+const fechaGraduacion = new Date(
+    "2026-12-17T15:00:00-05:00"
+).getTime();
+
+const diasElemento = document.getElementById("dias");
+const horasElemento = document.getElementById("horas");
+const minutosElemento = document.getElementById("minutos");
+const segundosElemento = document.getElementById("segundos");
+
+function actualizarContador() {
+
+    const diferencia = Math.max(
+        0,
+        fechaGraduacion - Date.now()
+    );
+
+    const dias = Math.floor(diferencia / 86400000);
+
+    const horas = Math.floor(
+        (diferencia % 86400000) / 3600000
+    );
+
+    const minutos = Math.floor(
+        (diferencia % 3600000) / 60000
+    );
+
+    const segundos = Math.floor(
+        (diferencia % 60000) / 1000
+    );
+
+    diasElemento.textContent =
+        String(dias).padStart(2, "0");
+
+    horasElemento.textContent =
+        String(horas).padStart(2, "0");
+
+    minutosElemento.textContent =
+        String(minutos).padStart(2, "0");
+
+    segundosElemento.textContent =
+        String(segundos).padStart(2, "0");
+
+    if (diferencia === 0) {
+
+        document.getElementById(
+            "mensajeContador"
+        ).textContent = "¡El gran día ha llegado!";
+
+    }
+
+}
+
+actualizarContador();
+setInterval(actualizarContador, 1000);
+
+/* CONTROL DE MÚSICA */
+
+const musica = document.getElementById("musica");
+
+const botonMusica =
+    document.getElementById("botonMusica");
+
+musica.volume = 0.25;
+
+function actualizarBotonMusica() {
+
+    const reproduciendo = !musica.paused;
+
+    botonMusica.classList.toggle(
+        "activa",
+        reproduciendo
+    );
+
+    botonMusica.setAttribute(
+        "aria-pressed",
+        String(reproduciendo)
+    );
+
+    botonMusica.setAttribute(
+        "aria-label",
+        reproduciendo
+            ? "Pausar música"
+            : "Reproducir música"
+    );
+
+}
+
+async function reproducirMusica() {
+
+    try {
+
+        await musica.play();
+
+    } catch (error) {
+
+        actualizarBotonMusica();
+
+    }
+
+}
+
+botonMusica.addEventListener("click", function () {
+
+    if (musica.paused) {
+
+        reproducirMusica();
+
+    } else {
+
+        musica.pause();
+
+    }
+
+});
+
+musica.addEventListener("play", actualizarBotonMusica);
+
+musica.addEventListener("pause", actualizarBotonMusica);
+
+musica.addEventListener("error", actualizarBotonMusica);
+
+window.addEventListener("load", reproducirMusica);
+
+/* ANIMACIONES AL BAJAR */
+
+if ("IntersectionObserver" in window) {
+
+    document.body.classList.add("animaciones");
+
+    const observador = new IntersectionObserver(
+
+        function (elementos) {
+
+            elementos.forEach(function (elemento) {
+
+                if (elemento.isIntersecting) {
+
+                    elemento.target.classList.add("visible");
+
+                    observador.unobserve(elemento.target);
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.08,
+            rootMargin: "0px 0px -20px 0px"
+        }
+
+    );
+
+    document.querySelectorAll(".revelar").forEach(function (seccion) {
+
+        observador.observe(seccion);
+
+    });
+
+}
+
+/* AMPLIAR FOTOGRAFÍAS */
+
+const visor = document.getElementById("visor");
+
+const imagenAmpliada =
+    document.getElementById("imagenAmpliada");
+
+document.querySelectorAll(".foto-galeria").forEach(function (boton) {
+
+    boton.addEventListener("click", function () {
+
+        imagenAmpliada.src = boton.dataset.foto;
+
+        visor.showModal();
+
+        document.body.style.overflow = "hidden";
+
+    });
+
+});
+
+document.getElementById("cerrarVisor").addEventListener("click", function () {
+
+    visor.close();
+
+});
+
+visor.addEventListener("click", function (evento) {
+
+    if (evento.target === visor) {
+
+        visor.close();
+
+    }
+
+});
+
+visor.addEventListener("close", function () {
+
+    document.body.style.overflow = "";
+
+});
+
+/* CONFIRMACIÓN DE ASISTENCIA */
+
+const respuesta = document.getElementById("respuesta");
+
+const botonSi = document.getElementById("asistire");
+
+const botonNo = document.getElementById("noAsistire");
+
+const claveAsistencia = "envitamegic-civil-2026-asistencia";
+
+function confirmarAsistencia(opcion) {
+
+    botonSi.classList.toggle(
+        "seleccionado",
+        opcion === "si"
+    );
+
+    botonNo.classList.toggle(
+        "seleccionado",
+        opcion === "no"
+    );
+
+    botonSi.setAttribute(
+        "aria-pressed",
+        String(opcion === "si")
+    );
+
+    botonNo.setAttribute(
+        "aria-pressed",
+        String(opcion === "no")
+    );
+
+    if (opcion === "si") {
+
+        respuesta.innerHTML = `
+            <div class="respuesta-icono">✓</div>
+
+            <h3>¡Listo, te esperamos!</h3>
+
+            <p>
+                Gracias por acompañarnos en
+                este importante momento.
+            </p>
+        `;
+
+    } else {
+
+        respuesta.innerHTML = `
+            <div class="respuesta-icono"
+                 style="color:#b69a66">♡</div>
+
+            <h3>Gracias por responder</h3>
+
+            <p>
+                Si tus planes cambian, recuerda
+                que nuestra invitación sigue
+                abierta para ti.
+            </p>
+        `;
+
+    }
+
+    respuesta.classList.remove("mostrar");
+
+    void respuesta.offsetWidth;
+
+    respuesta.classList.add("mostrar");
+
+    try {
+
+        localStorage.setItem(
+            claveAsistencia,
+            opcion
+        );
+
+    } catch (error) {
+
+        // Continuar aunque el almacenamiento no esté disponible.
+
+    }
+
+}
+
+botonSi.addEventListener("click", function () {
+
+    confirmarAsistencia("si");
+
+});
+
+botonNo.addEventListener("click", function () {
+
+    confirmarAsistencia("no");
+
+});
+
+try {
+
+    const respuestaGuardada =
+        localStorage.getItem(claveAsistencia);
+
+    if (
+        respuestaGuardada === "si" ||
+        respuestaGuardada === "no"
+    ) {
+
+        confirmarAsistencia(respuestaGuardada);
+
+    }
+
+} catch (error) {
+
+    // Continuar normalmente.
+
+}
+
+</script>
+
+</body>
+</html>
